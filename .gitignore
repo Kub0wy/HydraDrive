@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.AppleDouble
+.LSOverride
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# HydraDrive and rclone keep user state outside the repository. These patterns
+# also prevent accidental commits if local configuration is copied here.
+rclone.conf
+preferences.json
+client_secret*.json
+credentials*.json
+token*.json
+*.zip
