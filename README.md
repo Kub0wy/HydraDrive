@@ -4,7 +4,9 @@
   <img src="LOGO/HydraDrive_Logo.png" alt="HydraDrive logo" width="220">
 </p>
 
-**A simple, keyboard-first Google Drive downloader for macOS Terminal.**
+<p align="center"><strong>A keyboard-first Google Drive downloader for macOS Terminal.</strong></p>
+
+![HydraDrive showing Google Drive and local folder panels](assets/screenshots/hydradrive.png)
 
 HydraDrive is a free, English-language terminal interface for [rclone](https://rclone.org/). Browse folders shared with you on Google Drive, choose a destination on your Mac or an external drive, and download whole folder trees with visible transfer progress.
 
@@ -15,6 +17,12 @@ HydraDrive is a free, English-language terminal interface for [rclone](https://r
 - Reconnect to Google (`G`) when authorization expires
 - Download new and updated files without deleting destination-only files
 - English interface; terminal only; no Google password handled by HydraDrive
+
+## Demo
+
+The demo uses synthetic folders and a local test backend; no Google Drive data is accessed.
+
+![HydraDrive navigation and transfer demo](assets/demo/hydradrive-demo.gif)
 
 ## Get started (macOS)
 
