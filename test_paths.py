@@ -75,7 +75,9 @@ class TableLayoutTests(unittest.TestCase):
 class ReleaseTests(unittest.TestCase):
     def test_release_metadata(self):
         from hydradrive import VERSION, BUY_ME_A_COFFEE_URL
-        self.assertEqual(VERSION, '1.0.0')
+        self.assertRegex(VERSION, r'^\d+\.\d+\.\d+$')
+        readme = Path(__file__).with_name('README.md').read_text(encoding='utf-8')
+        self.assertIn(f'New in {VERSION}', readme)
         self.assertEqual(BUY_ME_A_COFFEE_URL, 'https://buymeacoffee.com/jakubrolkab')
 
     def test_support_shortcut_opens_system_browser(self):
