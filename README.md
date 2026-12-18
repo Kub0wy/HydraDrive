@@ -6,11 +6,11 @@
 
 <p align="center"><strong>A keyboard-first Google Drive downloader for macOS Terminal.</strong></p>
 
-![HydraDrive showing Google Drive and local folder panels](assets/screenshots/hydradrive.png)
+![HydraDrive showing Google Drive and local folder panels (original local mode)](assets/screenshots/hydradrive.png)
 
-HydraDrive is a free, English-language terminal interface for [rclone](https://rclone.org/). Browse folders shared with you on Google Drive, choose a destination on your Mac or an external drive, and download whole folder trees with visible transfer progress.
+HydraDrive is a free, English-language terminal interface for [rclone](https://rclone.org/). Browse folders shared with you on Google Drive, choose a destination on your Mac, external drive or remote SSH server, and download whole folder trees with visible transfer progress.
 
-- Two-pane navigation: Google Drive → local storage
+- Two-pane navigation: Google Drive → local storage or SSH server
 - Copy a selected folder, including all its subfolders, into a same-named destination folder
 - Create destination folders (`N`)
 - Calculate the selected folder’s total size in the background, displayed in a fixed `SIZE` column
@@ -22,7 +22,7 @@ HydraDrive is a free, English-language terminal interface for [rclone](https://r
 
 The demo uses synthetic folders and a local test backend; no Google Drive data is accessed.
 
-![HydraDrive navigation and transfer demo](assets/demo/hydradrive-demo.gif)
+![HydraDrive navigation and local transfer demo](assets/demo/hydradrive-demo.gif)
 
 ## Get started (macOS)
 
@@ -34,7 +34,7 @@ brew install rclone
 
 Without Homebrew, use the [official rclone downloads](https://rclone.org/downloads/). HydraDrive checks for `rclone` when it starts: if missing, it prints installation instructions and exits. If present, it starts without extra messages.
 
-**2. Install HydraDrive.** Download the latest release ZIP, extract it, open Terminal in the extracted `HydraDrive-v1.0.0` directory, then run:
+**2. Install HydraDrive.** Download the [latest source ZIP](https://github.com/Kub0wy/HydraDrive/archive/refs/heads/main.zip) or a release ZIP, extract it, open Terminal in the extracted HydraDrive directory, then run:
 
 ```sh
 zsh install.sh
@@ -54,6 +54,20 @@ Highlight a folder on the left, navigate to a destination on the right, press `C
 
 Already have an rclone remote named `GoogleDrive`? **Skip step 3** and launch HydraDrive. To check: `rclone listremotes`.
 
+## New in 1.1.1 — Server Destinations
+
+Press **D** to add and select an SSH server or return to local storage.
+On a server, both the Google Drive pane and the destination folder browser use
+the server's own rclone and filesystem. **C** queues a remote copy. Press **J**
+to see jobs and reopen live progress or cancel an active job. After copy confirmation, the live progress screen opens automatically; Esc detaches the display while the NAS continues. The last selected destination and directory are saved. The server pane shows files, their sizes and folders; N creates a folder in the current destination.
+Remote jobs run in detached tmux sessions as the SSH user, one active transfer
+per server account at a time; the Mac can disconnect. The server must have
+Python 3.8+, rclone, tmux, and an authenticated Google Drive remote.
+
+See [Server destinations setup](docs/SERVER_DESTINATIONS.md) for requirements,
+SSH authentication, supported behavior and limits. Local downloads continue
+to behave as before.
+
 ## Keyboard shortcuts
 
 | Key | Action |
@@ -63,10 +77,12 @@ Already have an rclone remote named `GoogleDrive`? **Skip step 3** and launch Hy
 | `←` / `Backspace` | Parent folder |
 | `Tab` | Switch source/destination panel |
 | `C` | Copy selected folder (with subfolders) |
+| `D` | Select or manage destination server |
+| `J` | View, refresh, inspect or cancel remote jobs |
 | `N` | New folder (right panel) |
 | `S` | Recalculate selected folder size |
 | `R` | Refresh current panel |
-| `G` | Reconnect Google sign-in |
+| `G` | Reconnect local Google sign-in |
 | `B` | Open Buy Me a Coffee |
 | `X` | Cancel transfer (with confirmation) |
 | `Y` / `N` | Confirm / decline |
@@ -79,7 +95,7 @@ HydraDrive uses `rclone copy`. Unchanged files are skipped; **new files are down
 
 ## Privacy and safety
 
-- HydraDrive is a **local program**. Google authorization is handled by rclone using your own Google OAuth client, not by this project.
+- HydraDrive is a **local program** with optional remote execution over authenticated SSH. Google authorization is handled by rclone using your own Google OAuth client, not by this project.
 - Choose `drive.readonly` during rclone setup. This permits download and listing of accessible Drive files, but not Drive changes.
 - Never post `rclone.conf`, OAuth JSON, access tokens or refresh tokens publicly. A Google "Desktop app" client secret is not a substitute for protecting the resulting rclone tokens.
 - The program does not delete Drive files or destination-only local files.
@@ -92,8 +108,10 @@ HydraDrive uses `rclone copy`. Unchanged files are skipped; **new files are down
 - [Official rclone Google Drive documentation](https://rclone.org/drive/)
 
 - Transfer logs: `~/Library/Logs/HydraDrive/transfer.log`
-- Saved local destination preference: `~/.config/hydradrive/preferences.json`
-- Alternate remote: `HYDRADRIVE_REMOTE=Name hydradrive`
+- Saved destination preference: `~/.config/hydradrive/preferences.json`
+- Saved SSH profiles (no credentials): `~/.config/hydradrive/servers.json`
+- Remote job logs: `~/.local/state/hydradrive/jobs/` on the selected server
+- Alternate local remote: `HYDRADRIVE_REMOTE=Name hydradrive`
 
 ## Support
 
@@ -102,3 +120,4 @@ HydraDrive uses `rclone copy`. Unchanged files are skipped; **new files are down
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
